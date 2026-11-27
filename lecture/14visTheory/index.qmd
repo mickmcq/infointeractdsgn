@@ -40,6 +40,19 @@ is wrong. We should choose the pie much
 later in the process.
 :::
 
+## Exercise: write the recipe {.scale85}
+
+1. Form a pair.
+2. Suppose you have a spreadsheet of survey responses, one row per respondent, with a column for the answer to one question and a column for gender. You want two pies, one for men and one for women.
+3. On paper, list every step between the spreadsheet and the finished pies, in order. Include the steps software would do without asking you. (3 min)
+4. Keep your list. We will check it against Wilkinson's on the next slide.
+
+::: {.notes}
+Do not show the next slide until the lists are written. Then go through Wilkinson's seven stages and ask for a show of hands on each: who had a step that corresponds to it?
+
+Expect nearly everyone to have something like variables (pick the columns) and statistics (count or compute percentages), and most to have aesthetics (colors, labels). Expect almost no one to have scales (turning words into numbers) or coordinates (bending a bar into a circle). Those two absences are the point: the steps people leave out are the ones software hides, and they are where a pie stops being a pie and becomes one choice among several.
+:::
+
 ##
 
 ![](fiDataToGraphic.png)
@@ -55,6 +68,19 @@ review those steps.
 This picture only shows the ingredients
 and their dependencies. It does not tell
 how to assemble them.
+:::
+
+## Exercise: find the headline
+
+1. Work alone and in silence.
+2. The next slide shows the data for our pie. You have one minute to read it.
+3. Write one sentence stating the main conclusion. (1 min)
+4. Compare with a neighbor. Did you write the same sentence? (1 min)
+
+::: {.notes}
+Time the minute strictly, then ask a few people to read their sentences aloud. Some will have the intended conclusion, that far more women than men think peer review is frequently biased in favor of men. Others will report the response rate, the gender split of respondents, or the size of the not sure group. Some will not have finished reading.
+
+That spread is the motivation for everything that follows. The information is all there, but it takes a minute to find and people find different things. A graphic should let everyone see the same thing at a glance.
 :::
 
 ##
@@ -112,6 +138,25 @@ scaling where 5 means none and 1 means
 frequently.
 :::
 
+## Exercise: the scale trap {.scale85}
+
+The previous slide codes the responses as Rarely 1, Infrequently 2, Occasionally 3, Frequently 4, and Not sure 5. A colleague averages those codes and reports
+
+- mean response for men: 3.08
+- mean response for women: 3.69
+
+1. Working alone, write one sentence telling a journal editor what these two numbers mean. (1 min)
+2. Compare with a neighbor and look again at the codes. Is your sentence true? (2 min)
+3. Vote: do the means overstate the difference between men and women, understate it, or get it right?
+
+::: {.notes}
+The trap is that Not sure is coded 5, one step beyond Frequently, so every uncertain respondent counts as believing in more bias than anyone who answered Frequently. Thirty-eight percent of the men and thirty-two percent of the women were not sure, which drags both means up and pulls them together.
+
+The answer to the vote is understate. Leaving out the not sure group, the means are 1.90 for men and 3.07 for women, a gap of more than a full category instead of about six tenths of one.
+
+The codes are fine for what Wilkinson uses them for, which is naming categories. They are not fine for arithmetic. The software will not warn you. This is the same mistake as my anecdote about 5 meaning none, but here it is hiding in a table students have already accepted.
+:::
+
 ##
 
 ![](fiComputeStats.png)
@@ -145,6 +190,26 @@ rectangles into pie slices having a
 radius and angle.
 :::
 
+## Exercise: change one step {.scale85}
+
+1. Form a pair. Use the percentages from the data slide: men 30, 15, 10, 7, 38 and women 8, 11, 17, 32, 32.
+2. Sketch what the renderer would draw after each of these changes to the recipe. Rough sketches are fine. (4 min)
+   a. Skip the coordinates step altogether.
+   b. Skip the coordinates step and also do not stack the intervals: start each one at zero.
+   c. Keep the polar coordinates, but send the percentages to the radius instead of the angle.
+3. Name each result, if it has a name.
+4. In which sketch is it easiest to see that Frequently is 32 for women and 7 for men?
+
+::: {.notes}
+The answers are (a) two stacked bars, one per gender, also called divided bars; (b) an ordinary bar chart with five bars per gender; and (c) a bullseye of concentric rings, one ring per response.
+
+All three use the same variables, algebra, scales, and statistics as the pie. Only one late step differs. That is Wilkinson's argument against choosing pie chart from a menu at the start: pie is not a kind of chart, it is a stacked bar in polar coordinates.
+
+For step 4 most pairs will choose (b), because the two Frequently bars share a baseline and can be compared by length. In the pies the same comparison requires judging angles in two separate circles. So the exercise also shows that the choice of coordinates is a choice about which comparisons are easy.
+
+If someone asks, ggplot2 makes a pie in exactly this way: a stacked bar followed by a polar coordinate transformation.
+:::
+
 ##
 
 ![](fiComputeAesth.png)
@@ -167,6 +232,38 @@ how we might do that, a list of
 instructions to the renderer that result
 from our processes.
 :::
+
+## Exercise: take a chart apart {.scale85}
+
+1. Form a pair.
+2. The next slide shows the boxplot and jitterplot of furniture profit from last week.
+3. Write one line for each of Wilkinson's seven stages, saying what happened at that stage to produce this chart: variables, algebra, scales, statistics, geometry, coordinates, aesthetics. (5 min)
+4. Choose the one stage you would change to improve the chart, and say what you would change. (2 min)
+5. Report your choice to the class. (3 min)
+
+::: {.notes}
+A reasonable answer follows.
+
+Variables: state, customer, profit, and sales, taken from the orders for furniture in the United States.
+
+Algebra: profit crossed with state, so that there is a set of profits for each state.
+
+Scales: state is categorical and ordered by revenue, profit is a linear scale in dollars, and revenue is a continuous scale that will become color.
+-
+Statistics: the mean profit for each customer, the total revenue for each state, the median, quartiles, and whisker ends for each box, and the selection of the six states with the most orders.
+
+Geometry: a box for each state and a point for each customer. The jitter is a random sideways displacement of the points.
+
+Coordinates: rectangular, with nothing transformed. This is the stage students are most likely to leave blank, and blank is nearly right.
+
+Aesthetics: position for state and profit, color for revenue, transparency for the points, and the labels.
+
+For step 4, expect two popular choices. One is aesthetics: the pale end of the color scale makes Pennsylvania and Illinois nearly invisible. The other is scales or coordinates: a few extreme customers stretch the vertical axis so that the boxes are squashed near zero. Either is a good answer. The point is that students can now say where in the recipe a fault lies, instead of saying only that the chart is hard to read.
+:::
+
+##
+
+![](fiBoxJitter.png)
 
 ## CODA
 Syntax and Semantics
@@ -239,18 +336,19 @@ you already have a math background
 We could look at any of the chapters, such as Time or Uncertainty, but we'll just look at Space for now
 
 ## Space
-Four perspectives on space
+Three perspectives on space
 
-- Terminology
 - Mathematical Space
 - Psychological Space
 - Graphing Space
 
+But first, terminology ...
+
 ## Terminology
 - graphics frame: a set of tuples ranging over all possible values in the domain of a $p$-dimensional varset
 - tuple: a pair $(a,b)$
-- $n$-tuple: a set $\{a_1,a_2,\ldots,a_n\}$ (note that this means that only pairs and sets can be depicted)
-- graph: a subset of these tuples (note that Wilkinson separate defines graphs differently and we'll have to deal with that in a few slides from now)
+- $n$-tuple: an ordered list $(a_1,a_2,\ldots,a_n)$ (note that this means that only pairs and lists can be depicted)
+- graph: a subset of these tuples (note that Wilkinson separately defines graphs differently and we'll have to deal with that in a few slides from now)
 - graphic: the perceptual realization of a graph
 
 ## Two kinds of space
@@ -265,6 +363,62 @@ Four perspectives on space
 ::: {.notes}
 These are tiny creatures, about two inches in diameter when fully grown, that live on rocks in oceans and estuaries. They often form colonies that can be diagrammed. Notice that the rock is 3$D$ but the diagram is 2$D$.
 :::
+
+## Exercise: grow a tree {.scale85}
+
+Six anemones, A through F, live on a rock. The next slide describes them in two ways.
+
+1. The left half of the room uses only the left column, which gives the position of each anemone. Plot the six points on paper.
+2. The right half of the room uses only the right column, which gives distances between pairs of anemones. Put six labeled dots anywhere you like on paper.
+3. Everyone: join the two closest anemones with a line. Then join the next closest pair, and so on, but skip any pair that would close a loop. Stop when all six are connected. (4 min)
+4. Hold up your drawing and look around your half of the room. Then look at the other half.
+
+::: {.notes}
+Both halves should end with the same five links: E to F, B to E, C to E, B to D, and A to B. Along the way they should have skipped B to C, C to F, and B to F, each of which would close a loop. This is a minimum spanning tree, and the procedure is Kruskal's algorithm, though there is no need to say so.
+
+On the left, every drawing looks the same, because the positions were given. On the right, every drawing looks different, because only the links were given and the dots could go anywhere. Yet all the drawings on the right are correct, and all of them show the same tree as the drawings on the left.
+
+Ask the right half whether the distance on their paper between A and F means anything. It does not. Ask the left half the same question. It does. That is the difference between the next two slides, and it is the difference between the display space and the underlying space.
+:::
+
+## {.scale85}
+
+:::: {.columns}
+
+::: {.column width="45%"}
+**Left half: positions**
+
+| anemone | x | y |
+|:-------:|:-:|:-:|
+| A | 0 | 2 |
+| B | 4 | 4 |
+| C | 4 | 7 |
+| D | 5 | 0 |
+| E | 6 | 5 |
+| F | 7 | 6 |
+:::
+
+::: {.column width="10%"}
+:::
+
+::: {.column width="45%"}
+**Right half: distances**
+
+| pair | distance |
+|:----:|:--------:|
+| E, F | 1.4 |
+| B, E | 2.2 |
+| C, E | 2.8 |
+| B, C | 3.0 |
+| C, F | 3.2 |
+| B, F | 3.6 |
+| B, D | 4.1 |
+| A, B | 4.5 |
+
+The other seven pairs are farther apart.
+:::
+
+::::
 
 ## A minimum spanning tree of a rock covered with beadlet anemones
 ![](fiMinSpanningTree.png)
@@ -284,14 +438,34 @@ Here is a different minimum spanning tree of the beadlet anemones. It is mathema
 The display space and the underlying space can have different relationships. If the display space misses information about the underlying space, we may not be able to understand the graphic. The graphic may reflect only part of the graph.
 
 ## Graphics as a mapping function
-$f: S\rightarrow P$, where $S$ is the underlying mathematical space and $P$ is a Euclidean displace space represented by a *position* aesthetic. (Aesthetics are the things you can see, like texture, orientation, color, etc.)
+$f: S\rightarrow P$, where $S$ is the underlying mathematical space and $P$ is a Euclidean display space represented by a *position* aesthetic. (Aesthetics are the things you can see, like texture, orientation, color, etc.)
 
 To fully understand the graphic, you need to know the function $f$ and the underlying mathematical space $S$.
+
+## Exercise: what does position mean? {.scale85}
+
+1. Form a pair.
+2. Consider three graphics you already know.
+   - a subway or metro map
+   - a world map in the Mercator projection, the kind that hangs on classroom walls
+   - a treemap, such as a picture of what is filling up your disk
+3. For each one, write down one thing that position on the page tells you truly about the underlying space, and one thing that it does not. (4 min)
+4. Which of the three would mislead you most if you did not know its $f$?
+
+::: {.notes}
+The subway map preserves order along a line and which stations connect. It does not preserve distance or direction: two stations a finger's width apart may be a long ride apart, and the reverse.
+
+The Mercator map preserves direction, which is why navigators used it. It does not preserve area or distance, so Greenland looks about the size of Africa although Africa is roughly fourteen times larger.
+
+The treemap preserves containment and relative size. Where a tile sits, left or right, top or bottom, usually means nothing, and two tiles that touch are related only if they share a parent.
+
+For step 4 there is no single right answer. The Mercator map is a good candidate because it looks like a faithful picture, so people do not suspect that there is an $f$ at all. The subway map is the least dangerous because everyone knows it is a diagram.
+:::
 
 ## Three perspectives on space
 - Mathematical
 - Psychological
-- Graphical
+- Graphing
 
 ## Mathematical space
 Mathematical spaces have topological properties, for instance
@@ -314,6 +488,26 @@ Mathematical spaces have topological properties, for instance
 - a subset of $X$ is closed if its complement is open
 - any set $B$ is a basis for $T$ if every member of $T$ is a union of members of $B$
 
+## Exercise: is it a topology? {.scale85}
+
+Let $X=\{a,b,c\}$. Here are three candidates for $T$.
+
+1. $\{\emptyset, X\}$
+2. $\{\emptyset, \{a\}, \{b\}, X\}$
+3. $\{\emptyset, \{a\}, \{a,b\}, X\}$
+
+Check each candidate against the three axioms with a neighbor, then vote: topology or not? (3 min)
+
+::: {.notes}
+The first is a topology. It is the smallest one possible and is called the trivial topology. Students may doubt that something so empty can count, but it satisfies all three axioms.
+
+The second is not a topology. The union of $\{a\}$ and $\{b\}$ is $\{a,b\}$, which is missing from the collection, so the second axiom fails.
+
+The third is a topology. Every union and every intersection of its members is already a member.
+
+Follow up by asking what would have to be added to the second candidate to repair it. The answer is $\{a,b\}$. Then ask what collection you get if every subset of $X$ is included. That is the discrete topology, in which every point is an open set by itself, and it is where the next few slides are heading.
+:::
+
 ## Using the terms
 We could go on to define topologies of the real number line using the previous definitions, but for now we'll just consider connected, totally disconnected, and discrete spaces
 
@@ -323,9 +517,96 @@ We can draw a line between any two points and that line can be meaningful, for e
 ## Totally disconnected spaces
 Each point is in a category so you can't draw a meaningful line between the categories. For example, each point is a species of bird and a line between two of them has no metric meaning
 
+## Exercise: can you draw the line? {.scale85}
+
+For each variable, vote with your hand: up if a line drawn between two of its values means something, down if it does not.
+
+1. temperature
+2. species of bird
+3. zip code
+4. letter grade
+5. agreement on a five-point scale, from strongly disagree to strongly agree
+6. time of day
+
+Then, with a neighbor, pick the one where the room disagreed most and decide what a graphic should do about it. (3 min)
+
+::: {.notes}
+Temperature is connected and bird species is totally disconnected. Those two should be unanimous and they calibrate the vote.
+
+Zip codes look like numbers but are categories. Halfway between 78701 and 78703 is not a place. Expect a few hands up from people who know that zip codes rise roughly from east to west.
+
+Letter grades and agreement scales are ordered but the steps between them are not known to be equal. A line between two values has a direction but no length that can be trusted. This is where the room should split, and the split is real: researchers disagree about it too.
+
+Time of day is connected, but it is a circle and not a line. There are two ways to draw the line from 11 at night to 1 in the morning, and the usual axis picks the long one.
+
+The practical consequence is the line chart drawn across categories, which invites the reader to see a trend where there is only an arbitrary ordering. Ask whether anyone has seen one.
+:::
+
+## Metric spaces
+A distance $d$ makes a space metric if it obeys three axioms
+
+- identity: $d(x,y)=0$ only when $x$ and $y$ are the same point
+- symmetry: $d(x,y)=d(y,x)$
+- triangle inequality: $d(x,z)\leqslant d(x,y)+d(y,z)$
+
+Position on a page obeys all three, so whatever we put there will be read as if it did too
+
+## Exercise: break a metric {.scale85}
+
+1. Form a pair.
+2. Think of things people call distance, or closeness, or similarity: driving time, air fare, how alike two songs are, how well two people know each other.
+3. Find one real example that violates symmetry and one that violates the triangle inequality. (3 min)
+4. For one of your examples, say what goes wrong if you plot it as points on a page. (2 min)
+5. Report to the class. (3 min)
+
+::: {.notes}
+Symmetry is the easy one. Driving time with one-way streets, walking time uphill and down, flying time with and against the jet stream, and following on social media are all asymmetric.
+
+The triangle inequality is harder. Air fare is the cleanest example: a ticket with a connection is often cheaper than the direct flight, so the fare from A to C exceeds the fare from A to B plus the fare from B to C. Similarity judgments are another. Amos Tversky's example was that Jamaica is similar to Cuba and Cuba is similar to Russia, but Jamaica is not at all similar to Russia.
+
+For step 4, the answer is that the page cannot show it. Distances between points on a page are symmetric and obey the triangle inequality whether we want them to or not. So either the picture distorts the data or we need something other than position, such as arrows, to carry the information. This is Wilkinson's warning that we cannot encode in a metric space information that violates the axioms.
+:::
+
 ## Discrete spaces
+One way to define a discrete space is to define a discrete metric, such as the following
+
+- the distance between any two points $x$ and $y$ is 0 if they are the same point and 1 if they are different points
+
+Two points are either identical or not, and no point is nearer to one neighbor than to another. This metric gives rise to a discrete space, which it may be useful to map, particularly in physics applications.
+
+::: {.notes}
+This metric obeys all three axioms from the metric spaces slide, so it is a real metric, but it carries no information beyond same or different. It is the bird species example given a distance: every species is exactly one unit from every other.
+
+Wilkinson says other definitions are possible and spends the rest of his section on one kind of discrete space, the cellular automaton, in which a row of black and white cells generates the next row by a fixed rule. His source is Wolfram, a physicist interested in whether the cosmos is continuous or discrete. Wilkinson himself says it remains to be seen how fruitful these models will be for graphics.
+:::
+
+## Exercise: which is farther west?
+
+1. Work alone. Do not look anything up.
+2. Write down which city is farther west: Reno, Nevada, or San Diego, California.
+3. Write down which city is farther north: Rome or New York.
+4. Vote on each.
+
+::: {.notes}
+Reno is farther west than San Diego, by about two and a half degrees of longitude. Rome is farther north than New York, by about one degree of latitude. Most of the room will get both wrong.
+
+The first is a well-known finding by Stevens and Coupe from 1978. People do not store the positions of cities. They store that Nevada is east of California and reason from the states to the cities. The second works the same way with continents and climates: Italy is warm, so it must be south.
+
+This is the opening for psychological space. The map in our heads is not a metric space with cities at coordinates. It is built from categories and boundaries, and those bend our judgments of distance and direction. Barbara Tversky showed that merely drawing a political boundary on a map changes how far apart people judge two towns to be.
+:::
+
+## Psychological space
+- seeing at a glance appears to be metric: judgments of how alike two colors are can be laid out as distances
+- judgment after thought is not: it is bent by categories, boundaries, and what we already believe
+- so a graphic may be read differently at a glance and after study
 
 
+
+## Further discussion
+For more on mathematical space, and for psychological space and graphing space, see
+
+- `space.pdf`, my notes on the chapter
+- @Wilkinson2005, Chapter 13, Space
 
 {{< include endMatter.md >}}
 
