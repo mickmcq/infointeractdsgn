@@ -249,7 +249,7 @@ Variables: state, customer, profit, and sales, taken from the orders for furnitu
 Algebra: profit crossed with state, so that there is a set of profits for each state.
 
 Scales: state is categorical and ordered by revenue, profit is a linear scale in dollars, and revenue is a continuous scale that will become color.
--
+
 Statistics: the mean profit for each customer, the total revenue for each state, the median, quartiles, and whisker ends for each box, and the selection of the six states with the most orders.
 
 Geometry: a box for each state and a point for each customer. The jitter is a random sideways displacement of the points.
