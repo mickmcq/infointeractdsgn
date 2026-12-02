@@ -24,6 +24,10 @@ The double diamond is from @DesignCouncil2005.
 ##
 ![](fiIterativeSWdevel.png)
 
+::: {.notes}
+Iterative design, cycling through design, prototype, and evaluate, was set out as a principle by @Gould1985.
+:::
+
 ## Sketching
 ![](fiJagerWangSketch.png)
 
