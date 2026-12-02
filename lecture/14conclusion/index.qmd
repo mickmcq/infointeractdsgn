@@ -17,17 +17,33 @@ title: "Conclusion"
 ##
 ![](fiDoubleDiamond.png)
 
+::: {.notes}
+The double diamond is from @DesignCouncil2005.
+:::
+
 ##
 ![](fiIterativeSWdevel.png)
 
 ## Sketching
 ![](fiJagerWangSketch.png)
 
+::: {.notes}
+Sketching as a design activity is covered in @Buxton2007 and @Goldschmidt1991.
+:::
+
 ## Positioning
 ![](fiTriangle.png)
 
+::: {.notes}
+The distinctions between design roles draw on @Lo2014.
+:::
+
 ## Audiences
 ![](fiBabyBubblehead.png)
+
+::: {.notes}
+The idealized user, known as Baby Bubblehead, comes from @Card1983.
+:::
 
 ## Interaction Design
 - Contextual Inquiry
@@ -39,32 +55,72 @@ title: "Conclusion"
 ## Contextual Inquiry
 ![](fiAffinityAftermath.png)
 
+::: {.notes}
+Contextual inquiry and affinity diagrams are described in @Holtzblatt2005 and @Beyer1999. A comparison with other field methods is in @Spinuzzi2000.
+:::
+
 ## Personas
 ![](fiPersonaCreation.png)
+
+::: {.notes}
+Personas are described in @Pruitt2003 and @Cooper2014.
+:::
 
 ## Scenarios
 ![](fiStoryboardExample.png)
 
+::: {.notes}
+Storyboards are covered in @Simon2007 and @Mccloud2006.
+:::
+
 ## Prototypes
 ![](fiElementarySchoolDesign.png)
+
+::: {.notes}
+Lo-fi prototyping materials and methods are from @Buxton2007.
+:::
 
 ## Prototypes - Lofi vs Hifi
 ![](fiSketchPrototype.png)
 
+::: {.notes}
+The contrast between sketches and prototypes, lo-fi and hi-fi, is from @Buxton2007.
+:::
+
 ## Prototype Components - Layout
 ![](fiLayoutPrimitives.png)
+
+::: {.notes}
+Layout primitives are from @Pickering2022.
+:::
 
 ## Prototype Components - Type
 ![](fiDrKnowMenu3.png)
 
+::: {.notes}
+Typography advice came from @Bringhurst2004 and @Rutter2017.
+:::
+
 ## Prototype Components - Color
 ![](fiGooglingColorWords.png)
+
+::: {.notes}
+Color was recently explored in the CHI community by @Shugrina2019. The basic color words discussion is from @Berlin1969.
+:::
 
 ## Prototype Components - Microinteractions
 ![](fiActions.png)
 
+::: {.notes}
+Microinteractions are described in @Saffer2013. The lo-fi notation for animation is from @Buxton2007.
+:::
+
 ## Prototype Components - Animation
 ![](fiIllusionOfLife2.jpg)
+
+::: {.notes}
+The twelve principles of animation are from @Thomas1981.
+:::
 
 ## Information
 - Personal Information
@@ -74,11 +130,23 @@ title: "Conclusion"
 ## Personal Information
 ![](fiNeedsPlusInfo.png)
 
+::: {.notes}
+Personal information management is reviewed in @Whittaker2011.
+:::
+
 ## Finding Information
 ![](fiPageRank.png)
 
+::: {.notes}
+PageRank is from @Page1999. Information foraging and information scent are from @Pirolli1999.
+:::
+
 ## Navigating Information
 ![](fiInfoHiding.png)
+
+::: {.notes}
+Information architecture is covered in @Rosenfeld2015.
+:::
 
 ## Information Design
 - Visual Information
@@ -88,10 +156,63 @@ title: "Conclusion"
 ## Visual Information
 ![](fiUnicodeV12Update.jpg)
 
+::: {.notes}
+Symbols are one of the four categories of information graphics in @Bertin2011.
+:::
+
 ## Theory
 ![](fiGestaltPrinc1.png)
 
+::: {.notes}
+The Gestalt principles of visual grouping are from @Wertheimer1938. The grammar of graphics is from @Wilkinson2005.
+:::
+
 ## Practice
 ![](fiDiagramTypes.png)
+
+::: {.notes}
+Diagrams are another of the categories of information graphics in @Bertin2011. Also see @Tufte2001.
+:::
+
+# Exercises
+
+## Exercise 1: Annotate your first example of good design
+- individual, about 15 minutes
+- open your sketchbook to your Week 2 examples of good design
+- pick one of the two
+
+## Annotate it
+- use a different color pen
+- label it with at least five terms from today's summary
+- for example: a Gestalt principle, layout, type, color, microinteractions, information hiding
+
+## Then write one sentence
+- "In September I said this was good because ...
+- ... now I'd say ..."
+- a few volunteers will share
+
+## Exercise 2: Trace your prototype back through the process
+- project teams, about 20 minutes
+- for each method, name one feature or decision in your prototype that came from it
+- point to the evidence
+
+## Fill in the table
+
+| method | prototype decision | evidence |
+|:-------|:-------------------|:---------|
+| Contextual Inquiry | | an affinity note |
+| Personas | | a persona goal |
+| Scenarios | | a storyboard panel |
+| Prototypes | | a lo-fi sketch |
+| User Testing | | a test observation |
+
+## Find an orphan
+- name one prototype decision that traces back to nothing
+- would you keep it?
+
+## Report out
+- 60 seconds per team
+- your strongest trace
+- your orphan
 
 {{< include endMatter.md >}}
