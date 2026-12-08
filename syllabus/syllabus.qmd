@@ -240,7 +240,7 @@ The grading scale used along with the grade components follow.
 ## Grade Components
 - Milestones: 3 at 5 points each; 2 at 10 points each
 - Exercises: 8 at 5 points each
-- Exam: 1 takehome at 15 points
+- Exam: 1 at 15 points
 - Attendance: total of 10 points (fraction of total attendance)
 
 ## Grading Scale
