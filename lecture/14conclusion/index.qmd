@@ -211,12 +211,12 @@ Diagrams are another of the categories of information graphics in @Bertin2011. A
 | User Testing | | a test observation |
 
 ## Find an orphan
-- name one prototype decision that traces back to nothing
+- name one prototype decision that traces back to no method
 - would you keep it?
 
 ## Report out
 - 60 seconds per team
-- your strongest trace
-- your orphan
+- your strongest trace (strongest row in the table)
+- your orphan (what it was and whether you'd keep it)
 
 {{< include endMatter.md >}}
